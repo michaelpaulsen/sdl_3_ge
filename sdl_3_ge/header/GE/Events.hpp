@@ -55,8 +55,6 @@ namespace SKC::GE {
 		bool m_window_is_minimized{ false };
 		bool m_has_key_event{ false };
 		bool m_mouse_focus{ false };
-		bool m_is_dragging{ false };
-		bool m_has_started_dragging{ false };
 
 		bool* m_last_key_state = NULL; 
 		types::drop_event_data_type_t m_dropped_data_type{ types::drop_event_data_type_t::NO_DROPPED_DATA };
@@ -70,7 +68,6 @@ namespace SKC::GE {
 		SKC::Math::Vect2d m_mouse_position{ 0,0 };
 		SKC::Math::Vect2d m_cursor_position{ 0,0 };
 		SKC::Math::Vect2d m_last_joy_relitive_pos{ 0,0 };
-		SKC::Math::Vect2d m_last_mouse_pos{ 0,0 };
 		SKC::Math::Vect2d m_last_mouse_rel_pos{ 0,0 };
 		SKC::Math::Vect2d m_drag_vector{ 0,0 };
 		SKC::Math::Vect2d m_scroll_wheel_pos{ 0,0 };
@@ -166,8 +163,6 @@ namespace SKC::GE {
 		bool has_key_event()        const noexcept { return m_has_key_event; }
 		bool window_resized()       const noexcept { return m_window_resized; }
 		bool mouse_focus()          const noexcept { return m_mouse_focus; }
-		bool is_dragging()          const noexcept { return m_is_dragging; }
-		bool has_started_dragging() const noexcept { return m_has_started_dragging; }
 
 		//NOTE(skc) : 
 		// this is not const because it is kinda important
@@ -274,9 +269,6 @@ namespace SKC::GE {
 											 //===MOUSE EVENTS ===//
 
 				case SDL_EVENT_MOUSE_MOTION: {
-					if (m_has_started_dragging) {
-						m_is_dragging = true;
-					}
 					auto x = evnt.motion.x, y = evnt.motion.y;
 					auto xrel = evnt.motion.xrel, yrel = evnt.motion.yrel;
 					m_mouse_position = { x, y };
@@ -294,10 +286,6 @@ namespace SKC::GE {
 							mb_state.down = true;
 							mb_state.pressed = true;
 					} 
-					if (button.button == 1) {
-						m_has_started_dragging = true;
-						m_last_mouse_pos = { static_cast<double>(button.x), static_cast<double>(button.y) };
-					}
 					break;
 				}
 				case SDL_EVENT_MOUSE_BUTTON_UP: {
@@ -308,8 +296,6 @@ namespace SKC::GE {
 					ms.up = true;
 					ms.x = 0; 
 					ms.y = 0; 
-					m_is_dragging = false;
-					m_has_started_dragging = false;
 					break;
 				}
 				case SDL_EVENT_MOUSE_WHEEL: {
@@ -399,13 +385,6 @@ namespace SKC::GE {
 			process_keboard_state(types::special_keys::F10,       SDL_SCANCODE_F10,       key_states);
 			process_keboard_state(types::special_keys::F11,       SDL_SCANCODE_F11,       key_states);
 			process_keboard_state(types::special_keys::F12,       SDL_SCANCODE_F12,       key_states);
-			if (m_is_dragging) {
-				m_drag_vector = m_mouse_position - m_last_mouse_pos;
-				m_last_mouse_pos = m_mouse_position;
-			}
-			else {
-				m_drag_vector = { 0,0 };
-			}
 		}
 	};
 }
