@@ -10,14 +10,14 @@ namespace skc::lua_statics {
 	int tile_texture(lua_State* L) {
 		auto top = lua_gettop(L);
 		if (top == 0) return 0;
-		std::string cmd = "tile";
+		std::string cmd = "tile ";
 		switch (lua_type(L, 1)) {
 		case LUA_TSTRING: {
 			cmd += lua_tostring(L, 1); 
 			break;
 		}
 		case LUA_TNUMBER: {
-			cmd += std::format(" {}", lua_tonumber(L, 1)); 
+			cmd += std::format("{}", lua_tonumber(L, 1)); 
 			break; 
 		}
 			default: return 0; 

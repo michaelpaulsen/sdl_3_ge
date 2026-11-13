@@ -168,10 +168,20 @@ namespace skc::commands {
 				return skc::commands::set_clear_color(command, window); 
 			}
 			if (sub_command == "render_target") {
-				auto r = std::stoi(command.consume());
-
-				window.set_render_target(r);
-				return COMMAND_STATE::PARSED;
+				if (command.args() == 0) {
+					window.set_render_target(0); 
+					return COMMAND_STATE::PARSED; 
+				}
+				auto texture_name = command.consume(); 
+				if (util::is_num(texture_name)) {
+					window.set_render_target(util::to_number<size_t>(texture_name));
+					return COMMAND_STATE::PARSED;
+				}
+				if (tmap.contains(texture_name)) {
+					window.set_render_target(tmap.at(texture_name));
+					return COMMAND_STATE::PARSED;
+				}
+				return COMMAND_STATE::INVALID;
 			}
 			return COMMAND_STATE::INVALID; 
 
