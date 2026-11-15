@@ -1,7 +1,7 @@
 #pragma once
 #include <unordered_map>
 #include <ranges>
-
+#include <utility> 
 
 #include "../lua/lua.hpp"
 #include "../GE/Window.hpp"
@@ -182,6 +182,28 @@ namespace skc::commands {
 					return COMMAND_STATE::PARSED;
 				}
 				return COMMAND_STATE::INVALID;
+			}
+			if (sub_command == "target_alpha") {
+				if (command.args() != 2) { return COMMAND_STATE::INVALID;}
+				auto texture_name = command.consume(); 
+				if (!tmap.contains(texture_name)) {
+					return COMMAND_STATE::INVALID;
+				}
+
+				//NOTE(skc) : there's no need to check if the target alpha is valid if the 
+				// target texture isn't. 
+				auto talph = command.consume();
+				if ((!util::is_num(talph))) {
+					return COMMAND_STATE::INVALID; 
+				}
+				if (!std::in_range<uint8_t>(util::to_number<long long>(talph))) {
+					return COMMAND_STATE::INVALID; 
+				}
+				
+				auto target_alpha = util::to_number<uint8_t>(talph); 
+				
+				window.set_texture_alpha_mod(tmap.at(texture_name), target_alpha);
+				return COMMAND_STATE::PARSED; 
 			}
 			return COMMAND_STATE::INVALID; 
 

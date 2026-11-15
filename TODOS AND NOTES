@@ -22,9 +22,9 @@
                  sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0010 //TODO(skc): This still needs work!
                                                                //should make this better
                             sdl_3_ge\header\GE\Events.hpp:0027 //TODO(skc) : move to own file?
-                            sdl_3_ge\header\GE\Events.hpp:0122 //TODO(skc) : distinguish between the KP and main layout numbers.
-                            sdl_3_ge\header\GE\Events.hpp:0365 // TODO(skc) : implement audio device events
-                            sdl_3_ge\header\GE\Events.hpp:0383 //todo make this take modifier keys into account;
+                            sdl_3_ge\header\GE\Events.hpp:0078 //TODO(skc) : distinguish between the KP and main layout numbers.
+                            sdl_3_ge\header\GE\Events.hpp:0327 // TODO(skc) : implement audio device events
+                            sdl_3_ge\header\GE\Events.hpp:0345 //todo make this take modifier keys into account;
                            sdl_3_ge\header\GE\key_mod.hpp:0101 //TODO(skc) : implement -> SDL_KMOD_LEVEL5
   sdl_3_ge\header\GE\private\blit_surface_with_resize.hpp:0035 //TODO(skc) : make this fail some way...
                             sdl_3_ge\header\GE\Window.hpp:0058 //TODO (skc) : move all of this filesystem
@@ -36,12 +36,19 @@
                          sdl_3_ge\header\ini\settings.hpp:0189 //TODO(skc): implement saving the settings back to the ini file
                             sdl_3_ge\header\math\rand.hpp:0041 //TODO(skc) implement error printing.
                           sdl_3_ge\header\math\Vector.hpp:0102 //TODO(skc) : name this template paramiter something better
-                                    sdl_3_ge\sdl_3_ge.cpp:0116 //TODO(skc) : handle window settings in main.hpp
+                                    sdl_3_ge\sdl_3_ge.cpp:0108 //TODO(skc) : handle window settings in main.hpp
+                                    sdl_3_ge\sdl_3_ge.cpp:0218 //TODO(skc) : move this to its own file
 ==============================================================
 ============================NOTES ============================
 ==============================================================
-                        sdl_3_ge\header\commands\init.hpp:0037 //NOTE(SKC): no texture found
-                        sdl_3_ge\header\commands\init.hpp:0070 //NOTE(Skc) : by this point the stack looks like
+                       sdl_3_ge\header\commands\frame.hpp:0029 //NOTE(skc) : if the bind is a single char
+                                                               // we just want to set it to the unsigned repersentation of that.
+                       sdl_3_ge\header\commands\frame.hpp:0065 //NOTE(skc) this assumes that F1 - F12 are in order that should never change so this is fine.
+                                                               //By the time that we get here we know that bind.size() >= 2; that means that it is not just binding the F key.
+                       sdl_3_ge\header\commands\frame.hpp:0193 //NOTE(skc) : there's no need to check if the target alpha is valid if the
+                                                               // target texture isn't.
+                        sdl_3_ge\header\commands\init.hpp:0038 //NOTE(SKC): no texture found
+                        sdl_3_ge\header\commands\init.hpp:0071 //NOTE(Skc) : by this point the stack looks like
                                                                //[texture_array_name, tx_name, <TABLE>]
                                                                //this appends the above created table with the key
                                                                //tx_name to texture_array_name
@@ -73,24 +80,25 @@
                                                                // it also helps to abstract away the difference between the C_var being set or not.
                  sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0019 //NOTE(skc): have to do this here to get the first arg
                  sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0043 //NOTE(skc): and this here to get the last.
-                            sdl_3_ge\header\GE\Events.hpp:0109 //NOTE(skc) m_cursor_position is set by both the mouse and any JOYSTICS
+                            sdl_3_ge\header\GE\Events.hpp:0066 //NOTE(skc) m_cursor_position is set by both the mouse and any JOYSTICS
                                                                //where as m_mouse_position is the raw mouse position.
-                            sdl_3_ge\header\GE\Events.hpp:0191 //NOTE(skc):
+                            sdl_3_ge\header\GE\Events.hpp:0147 //NOTE(skc):
                                                                //want to not be able to move or copy this as it doesn't make sense...
                                                                //if you can make sense of what it would mean to copy and / or move a event handler
                                                                //feel free to implement these your self.. (I may or may not accept your PR)
-                            sdl_3_ge\header\GE\Events.hpp:0199 //NOTE(SKC): instead of making getter and setter for this I am just goint to make it public
-                            sdl_3_ge\header\GE\Events.hpp:0213 //NOTE(skc) :
+                            sdl_3_ge\header\GE\Events.hpp:0155 //NOTE(SKC): instead of making getter and setter for this I am just goint to make it public
+                            sdl_3_ge\header\GE\Events.hpp:0167 //NOTE(skc) :
                                                                // this is not const because it is kinda important
                                                                // to not ignore the user when they drop something into the
                                                                // aplication so the flag is only cleared when the consumer
                                                                // calls this function.
-                            sdl_3_ge\header\GE\Events.hpp:0251 //NOTE(skc): if the event is one that we don't whant to process then there's no reason to process it.
-                            sdl_3_ge\header\GE\Events.hpp:0255 //NOTE(SKC): this kinda assumes that the app only has one window.
+                            sdl_3_ge\header\GE\Events.hpp:0203 //NOTE(skc): reset the pressed state for all of the mouse keys.
+                            sdl_3_ge\header\GE\Events.hpp:0213 //NOTE(skc): if the event is one that we don't whant to process then there's no reason to process it.
+                            sdl_3_ge\header\GE\Events.hpp:0217 //NOTE(SKC): this kinda assumes that the app only has one window.
                                                                //Maybe we should not assume that?
-                            sdl_3_ge\header\GE\Events.hpp:0379 //Note(skc) :  this is a view into the keyboard state!
+                            sdl_3_ge\header\GE\Events.hpp:0341 //Note(skc) :  this is a view into the keyboard state!
                                                                // It is not copied it doesn't need to be freed!
-                            sdl_3_ge\header\GE\Events.hpp:0397 //NOTE(skc):
+                            sdl_3_ge\header\GE\Events.hpp:0359 //NOTE(skc):
                                                                // Since SDLK_SPACE is the first key code that we
                                                                // actually iterate through we can use the first 0x1f (31)
                                                                // positions in the array for what ever scan codes that we want.
@@ -100,7 +108,7 @@ sdl_3_ge\header\GE\private\position_from_anchor_point.hpp:0014 //NOTE(skc) :
                                                                //   anchor point translation
                                                                //---------------------------
                                                                //    AP_FLOATING (w*ox, h*oy)
-                                                               //    AP_TOP_LEFT ( 0  ,  0  )
+                                                               //	  AP_TOP_LEFT ( 0  ,  0  )
                                                                // AP_CENTER_LEFT ( 0  , -h/2)
                                                                // AP_BOTTOM_LEFT ( 0  , -h  )
                                                                //   AP_TOP_RIGHT (-w  ,  0  )
