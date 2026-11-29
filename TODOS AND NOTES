@@ -36,8 +36,8 @@
                          sdl_3_ge\header\ini\settings.hpp:0189 //TODO(skc): implement saving the settings back to the ini file
                             sdl_3_ge\header\math\rand.hpp:0041 //TODO(skc) implement error printing.
                           sdl_3_ge\header\math\Vector.hpp:0102 //TODO(skc) : name this template paramiter something better
-                                    sdl_3_ge\sdl_3_ge.cpp:0108 //TODO(skc) : handle window settings in main.hpp
-                                    sdl_3_ge\sdl_3_ge.cpp:0218 //TODO(skc) : move this to its own file
+                                    sdl_3_ge\sdl_3_ge.cpp:0113 //TODO(skc) : handle window settings in main.hpp
+                                    sdl_3_ge\sdl_3_ge.cpp:0225 //TODO(skc) : move this to its own file
 ==============================================================
 ============================NOTES ============================
 ==============================================================
@@ -80,6 +80,12 @@
                                                                // it also helps to abstract away the difference between the C_var being set or not.
                  sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0019 //NOTE(skc): have to do this here to get the first arg
                  sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0043 //NOTE(skc): and this here to get the last.
+                           sdl_3_ge\header\GE\dialogs.hpp:0054 //NOTE(skc) : this returns a semicolon (;) seperated string of the paths to load from / save to.
+                                                               // the actual loading and saving is up to the consumer.
+                                                               //
+                                                               // when is_open is false allow_multi is ignored.
+                           sdl_3_ge\header\GE\dialogs.hpp:0083 //NOTE(skc) : this genreates a needless 10ms of latency,
+                                                               //however I doubt that it is important because of how un-often loading/saving is.
                             sdl_3_ge\header\GE\Events.hpp:0066 //NOTE(skc) m_cursor_position is set by both the mouse and any JOYSTICS
                                                                //where as m_mouse_position is the raw mouse position.
                             sdl_3_ge\header\GE\Events.hpp:0147 //NOTE(skc):

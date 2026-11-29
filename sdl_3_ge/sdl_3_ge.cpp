@@ -4,6 +4,8 @@ static constexpr const char   window_size_name[] = "window_size";
 static constexpr const char     mouse_pos_name[] = "mouse_pos"  ;
 static constexpr const char texture_array_name[] = "textures"   ;
 static constexpr const char     draw_loop_name[] = "frame"      ;
+#define MAX_OD_PATH_SIZE 1024
+
 
 #include <print>
 #include <string>
@@ -35,6 +37,7 @@ extern "C" {
 
 #include "header/ini/settings.hpp"
 
+#include "./header/GE/dialogs.hpp"
 #include "header/GE/Color.hpp"
 #include "header/GE/Events.hpp"
 #include "header/GE/font.hpp"
