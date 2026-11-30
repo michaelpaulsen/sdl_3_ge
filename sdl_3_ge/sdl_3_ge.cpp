@@ -2,7 +2,6 @@
 #define NOMINMAX
 static constexpr const char   window_size_name[] = "window_size";
 static constexpr const char     mouse_pos_name[] = "mouse_pos"  ;
-static constexpr const char texture_array_name[] = "textures"   ;
 static constexpr const char     draw_loop_name[] = "frame"      ;
 #define MAX_OD_PATH_SIZE 1024
 
@@ -142,16 +141,6 @@ int main([[maybe_unused]] main_info_t info) {
 		lua.append_table("width",  (lua_Number)window_size.x);
 		lua.append_table("height", (lua_Number)window_size.y);
 		lua.set_global(window_size_name);
-
-		//skc_keys table.
-		lua.create_table();
-			lua.push("_DEFUALT_TEXTURE");
-			lua.create_table();
-			lua.append_table("tid", 1LL);
-			lua.append_table("width", 16LL);
-			lua.append_table("height", 16LL);
-			lua.append_table();
-		lua.set_global(texture_array_name);
 		lua.do_file("./test.lua");
 		lua.get_global("init");
 		lua.call(0, 0);

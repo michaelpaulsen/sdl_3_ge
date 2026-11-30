@@ -24,10 +24,48 @@ namespace skc {
 		std::mutex m_state_mutex; 
 		lua_State* m_state;
 		bool m_errored = false; 
+		static int at_panic(lua_State* L) {
+			std::print("[LUA] PANIC! ");
+			if (lua_type(L, -1) != LUA_TSTRING) {
+				std::println("UNKOWN ERROR"); 
+			}
+			else {
+				std::println("{}", lua_tostring(L, -1));
+			}
+
+			std::println("[LUA] STACK : ");
+			auto stack_top = lua_gettop(L); 
+			for (int x = 0; x < stack_top; ++x) {
+				switch (lua_type(L, x)) {
+					case LUA_TTABLE: {
+						std::println("{}\t<TABLE>", x);
+						break;
+					}
+					case LUA_TFUNCTION: {
+						std::println("{}\t<FUNCTION>", x);
+						break;
+					}
+					case LUA_TSTRING: {
+						std::println("{}\t{} <STRING>", x, lua_tostring(L,x));
+						break; 
+					}
+					case LUA_TNUMBER: {
+						std::println("{}\t{} <NUMBER>", x, lua_tonumber(L, x));
+						break;
+					}
+
+
+				}
+
+			}
+			
+			return 0; 
+		}
 	public: 
 		lua_engine() {
 			m_state = luaL_newstate();
 			luaL_openlibs(m_state); 
+			lua_atpanic(m_state, at_panic); 
 		}
 		~lua_engine() {
 			if (m_state) {

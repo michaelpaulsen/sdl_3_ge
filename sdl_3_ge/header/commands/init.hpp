@@ -56,26 +56,7 @@ namespace skc::commands {
 				else {
 					tid = window.create_texture(tx_path);
 				}
-				long long x = window.get_texture_width(tid);
-				long long y = window.get_texture_height(tid);
 				tnames[tx_name] = tid; 
-				{
-					auto lg = std::lock_guard(lua);
-					lua.get_global(texture_array_name);
-					lua.push(tx_name);
-					lua.create_table();
-					lua.append_table("tid", tid);
-					lua.append_table("width", x);
-					lua.append_table("height", y);
-					lua.append_table("path", tx_path);
-					//NOTE(Skc) : by this point the stack looks like 
-					//[texture_array_name, tx_name, <TABLE>] 
-					//this appends the above created table with the key 
-					//tx_name to texture_array_name
-					lua.append_table();
-					lua.set_global(texture_array_name);
-
-				}
 				return COMMAND_STATE::PARSED;
 			}
 			return COMMAND_STATE::INVALID;
