@@ -57,8 +57,8 @@ namespace skc {
 		auto str() const { return m_str; }
 		auto total_args() const { return m_args.size(); }
 		auto args() const { return m_args.size() - m_arg_ptr; }
-		std::string peek() {
-			return m_args.at(m_arg_ptr);
+		std::string peek(size_t offset = 0) {
+			return m_args.at(m_arg_ptr + offset);
 		}
 		void skip(size_t count = 1) {
 			m_arg_ptr += count;
