@@ -94,10 +94,7 @@ static const luaL_Reg skc_stdlib[] = {
 
 int main([[maybe_unused]] main_info_t info) {
 //#pragma region set the default values for the program
-	try { skc::util::to_number<size_t>("a"); }
-	catch (...) {
-		std::print("test"); 
-	}
+	auto fonts = skc::commands::types::fmap_t(); 
 	auto  last_update_tick = SDL_GetTicks();
 	SKC::Math::Vect2i window_size = {
 		1920, 1080
@@ -117,17 +114,6 @@ int main([[maybe_unused]] main_info_t info) {
 		SDL_WINDOW_HIDDEN
 	);
 
-#pragma region font stuff
-	auto sc_font = SKC::GE::font("./fonts/FiraCode-Regular.ttf", 64);
-	SKC::GE::font_options fo = {
-		.x = 20,
-		.y = 20,
-		.color = SKC::GE::color(255,0,255),
-		.line_alignment = SKC::GE::font_options::LINE_ALIGNMENT_CENTER,
-		.line_seperator = SKC::GE::font_options::LINE_SEPARATOR_NEWLINE,
-		.anchor_point = SKC::GE::font_options::AP_TOP_LEFT
-	};
-#pragma endregion 
 #pragma region pre load stuff
 	auto key_binds = skc::commands::types::key_bind_t{};
 	window.set_frame_rate(120);
@@ -167,10 +153,10 @@ int main([[maybe_unused]] main_info_t info) {
 		auto line = skc::command_buffer.pop_front();
 		auto command = skc::command(line);
 		auto cmd = command.cmd();
-		auto c_s = skc::commands::parse_init(lua, window, command, txt_names, window_size);
+		auto c_s = skc::commands::parse_init(lua, window, command, txt_names, fonts, window_size);
 		ASERT_COMMAND_VALID(c_s, command.str());
 		if (skc::has_parsed_command(c_s)) continue; 
-		c_s = skc::commands::parse_frame(lua, window, command, key_binds,txt_names); 
+		c_s = skc::commands::parse_frame(lua, window, command, key_binds,txt_names,fonts); 
 		if (skc::should_exit(c_s)) std::exit(0);
 		ASERT_COMMAND_VALID(c_s, command.str());
 	}
@@ -269,7 +255,7 @@ int main([[maybe_unused]] main_info_t info) {
 			auto line = skc::command_buffer.pop_front();
 			auto command = skc::command(line);
 			auto cmd = command.cmd();
-			auto c_s = skc::commands::parse_frame(lua, window, command, key_binds, txt_names);
+			auto c_s = skc::commands::parse_frame(lua, window, command, key_binds, txt_names, fonts);
 			if (skc::should_exit(c_s)) std::exit(0);
 			ASERT_COMMAND_VALID(c_s, command.str());
 		}

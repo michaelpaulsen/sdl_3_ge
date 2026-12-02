@@ -16,6 +16,7 @@
 #include "types.hpp"
 
 #include "../GE/types.hpp"
+#include "../GE/font_options.hpp"
 namespace skc::commands {
 	unsigned get_key_code(
 		command& command
@@ -85,7 +86,8 @@ namespace skc::commands {
 		SKC::GE::window& window,
 		command& command,
 		types::key_bind_t& kmap,
-		const types::tmap_t & tmap
+		const types::tmap_t & tmap, 
+		types::fmap_t & fonts
 	) {
 
 		auto cmd = command.cmd();
@@ -145,6 +147,44 @@ namespace skc::commands {
 			}
 			if (sub_command == "texture") {
 				return render_texture(window, command, tmap);
+			}
+			//NOTE(skc): draw text <font name> <string> [<x y> alignment]
+			//SA GE/font_options.hpp
+			if (sub_command == "text") {
+				//NOTE(skc): if the font name and text to be rendered
+				// are not provided then skip there's nothting we can do. 
+				if (command.args() < 2 || command.args() > 5) return COMMAND_STATE::INVALID;
+				if(!fonts.contains(command.peek())) return COMMAND_STATE::INVALID;
+				auto font_name = command.consume(); 
+				auto text = command.consume(); 
+				auto fo = SKC::GE::font_options(); 
+				//TODO(skc): the color class'
+				// default constructor should
+				// make these white instead of black!
+				
+				//TODO(skc): make these changable in lua!
+				fo.color.r = 255; 
+				fo.color.g = 255;
+				fo.color.b = 255;
+				fo.color.a = 255;
+				fo.x = 0;
+				fo.y = 0;
+				if (command.args() >= 2) {
+					//NOTE(skc): if you pass in a non-number value for the x or y paramiters then that is invalid. 
+					if (!(
+						util::is_num(command.peek()) && 
+						util::is_num(command.peek(1))
+						)
+					) {
+						return COMMAND_STATE::INVALID;
+					}
+					fo.x = util::to_number<float>(command.consume()); 
+					fo.y = util::to_number<float>(command.consume()); 
+				}
+				auto &font = fonts.at(font_name); 
+				//TODO(skc): allow the lua api to change the alignment
+				window.render_text(text, *font, fo); 
+				return COMMAND_STATE::PARSED;
 			}
 			return COMMAND_STATE::INVALID;
 			

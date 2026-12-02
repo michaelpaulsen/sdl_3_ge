@@ -10,6 +10,10 @@
 ============================TODOS=============================
 ==============================================================
                      sdl_3_ge\header\commands\command.hpp:0032 //TODO(skc):implement escaping?
+                       sdl_3_ge\header\commands\frame.hpp:0165 //TODO(skc): make these changable in lua!
+                       sdl_3_ge\header\commands\frame.hpp:0185 //TODO(skc): allow the lua api to change the alignment
+                        sdl_3_ge\header\commands\init.hpp:0075 //TODO (skc): make this actually check if the file is a Font file.
+                        sdl_3_ge\header\commands\init.hpp:0078 //TODO(skc): make a wrapper around this.
             sdl_3_ge\header\commands\lua\lua_commands.hpp:0049 //TODO(skc) : make this parse special key names.
                  sdl_3_ge\header\format\printFmtutils.hpp:0010 //TODO(skc): find better names for these..
                  sdl_3_ge\header\format\printFmtutils.hpp:0028 //TODO(skc):
@@ -36,28 +40,33 @@
                          sdl_3_ge\header\ini\settings.hpp:0189 //TODO(skc): implement saving the settings back to the ini file
                             sdl_3_ge\header\math\rand.hpp:0041 //TODO(skc) implement error printing.
                           sdl_3_ge\header\math\Vector.hpp:0102 //TODO(skc) : name this template paramiter something better
-                                    sdl_3_ge\sdl_3_ge.cpp:0113 //TODO(skc) : handle window settings in main.hpp
-                                    sdl_3_ge\sdl_3_ge.cpp:0225 //TODO(skc) : move this to its own file
+                                    sdl_3_ge\sdl_3_ge.cpp:0107 //TODO(skc) : handle window settings in main.hpp
+                                    sdl_3_ge\sdl_3_ge.cpp:0196 //TODO(skc) : move this to its own file
 ==============================================================
 ============================NOTES ============================
 ==============================================================
-                       sdl_3_ge\header\commands\frame.hpp:0029 //NOTE(skc) : if the bind is a single char
+                       sdl_3_ge\header\commands\frame.hpp:0030 //NOTE(skc) : if the bind is a single char
                                                                // we just want to set it to the unsigned repersentation of that.
-                       sdl_3_ge\header\commands\frame.hpp:0065 //NOTE(skc) this assumes that F1 - F12 are in order that should never change so this is fine.
+                       sdl_3_ge\header\commands\frame.hpp:0066 //NOTE(skc) this assumes that F1 - F12 are in order that should never change so this is fine.
                                                                //By the time that we get here we know that bind.size() >= 2; that means that it is not just binding the F key.
-                       sdl_3_ge\header\commands\frame.hpp:0193 //NOTE(skc) : there's no need to check if the target alpha is valid if the
+                       sdl_3_ge\header\commands\frame.hpp:0151 //NOTE(skc): draw text <font name> <string> [<x y> alignment]
+                                                               //SA GE/font_options.hpp
+                       sdl_3_ge\header\commands\frame.hpp:0154 //NOTE(skc): if the font name and text to be rendered
+                                                               // are not provided then skip there's nothting we can do.
+                       sdl_3_ge\header\commands\frame.hpp:0173 //NOTE(skc): if you pass in a non-number value for the x or y paramiters then that is invalid.
+                       sdl_3_ge\header\commands\frame.hpp:0233 //NOTE(skc) : there's no need to check if the target alpha is valid if the
                                                                // target texture isn't.
-                        sdl_3_ge\header\commands\init.hpp:0038 //NOTE(SKC): no texture found
-                        sdl_3_ge\header\commands\init.hpp:0071 //NOTE(Skc) : by this point the stack looks like
-                                                               //[texture_array_name, tx_name, <TABLE>]
-                                                               //this appends the above created table with the key
-                                                               //tx_name to texture_array_name
-      sdl_3_ge\header\commands\parsers\create_command.hpp:0046 //NOTE(SKC) it is never not a bug to create two textures with the same name!
+                        sdl_3_ge\header\commands\init.hpp:0013 //NOTE(skc): The count of required params for the ``load font ...``
+                                                               // command the params are :
+                                                               // font_name, font_path, font_size.
+                        sdl_3_ge\header\commands\init.hpp:0044 //NOTE(SKC): no texture found
+                        sdl_3_ge\header\commands\init.hpp:0050 //NOTE(SKC): we know that there's at least an arg here.
+      sdl_3_ge\header\commands\parsers\create_command.hpp:0027 //NOTE(SKC) it is never not a bug to create two textures with the same name!
                                                                // since this is only ever done prior to loading, speed is not an issue.
-      sdl_3_ge\header\commands\parsers\create_command.hpp:0050 //NOTE(SKC) by the time we get here we know that command.args()
+      sdl_3_ge\header\commands\parsers\create_command.hpp:0030 //NOTE(SKC) by the time we get here we know that command.args()
                                                                // is one of 0,1 or 2 (because the call to consume "removed" one)
                                                                // if it is 1 that means that only a width is passed this is invalid so we return invalid
-      sdl_3_ge\header\commands\parsers\create_command.hpp:0060 //NOTE(SKC) by the time that we are here we know command.args() is 2 because
+      sdl_3_ge\header\commands\parsers\create_command.hpp:0039 //NOTE(SKC) by the time that we are here we know command.args() is 2 because
                                                                //both the 0 and 1 cases have already been handled. so this is safe
       sdl_3_ge\header\filesys\windows\folder_listener.hpp:0003 //NOTE(skc): this seems to be the best (and most portable) way of checking for platform
                                                                //headers (as __has_include was included in the standard to do just that)
@@ -80,11 +89,11 @@
                                                                // it also helps to abstract away the difference between the C_var being set or not.
                  sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0019 //NOTE(skc): have to do this here to get the first arg
                  sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0043 //NOTE(skc): and this here to get the last.
-                           sdl_3_ge\header\GE\dialogs.hpp:0054 //NOTE(skc) : this returns a semicolon (;) seperated string of the paths to load from / save to.
+                           sdl_3_ge\header\GE\dialogs.hpp:0056 //NOTE(skc) : this returns a semicolon (;) seperated string of the paths to load from / save to.
                                                                // the actual loading and saving is up to the consumer.
                                                                //
                                                                // when is_open is false allow_multi is ignored.
-                           sdl_3_ge\header\GE\dialogs.hpp:0083 //NOTE(skc) : this genreates a needless 10ms of latency,
+                           sdl_3_ge\header\GE\dialogs.hpp:0090 //NOTE(skc) : this genreates a needless 10ms of latency,
                                                                //however I doubt that it is important because of how un-often loading/saving is.
                             sdl_3_ge\header\GE\Events.hpp:0066 //NOTE(skc) m_cursor_position is set by both the mouse and any JOYSTICS
                                                                //where as m_mouse_position is the raw mouse position.

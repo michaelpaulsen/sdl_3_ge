@@ -10,11 +10,17 @@
 #include "command.hpp"
 #include "types.hpp"
 namespace skc::commands {
+	//NOTE(skc): The count of required params for the ``load font ...``
+	// command the params are : 
+	// font_name, font_path, font_size. 
+	constexpr uint32_t FONT_PARAMS = 3; 
+
 	COMMAND_STATE parse_init(
 		lua_engine& lua,
 		SKC::GE::window& window,
 		command& command,
 		types::tmap_t& tnames,
+		types::fmap_t& font_map, 
 		const skc_Vect2i& window_size
 	) {
 
@@ -40,6 +46,8 @@ namespace skc::commands {
 			}
 		}
 		if (cmd == "load") {
+			if (command.args() == 0) return COMMAND_STATE::INVALID; 
+			//NOTE(SKC): we know that there's at least an arg here. 
 			auto mode = command.consume();
 			if (mode == "texture") {
 				auto tx_path = command.consume();
@@ -58,6 +66,18 @@ namespace skc::commands {
 				}
 				tnames[tx_name] = tid; 
 				return COMMAND_STATE::PARSED;
+			}
+			if (mode == "font") {
+				if (command.args() != FONT_PARAMS) return COMMAND_STATE::INVALID;
+				auto name = command.consume();
+				if (font_map.contains(name)) return COMMAND_STATE::INVALID; 
+				auto path = command.consume(); 
+				//TODO (skc): make this actually check if the file is a Font file. 
+				if(!std::filesystem::is_regular_file(path)) return COMMAND_STATE::INVALID;
+				if(!util::is_num(command.peek())) return COMMAND_STATE::INVALID;
+				//TODO(skc): make a wrapper around this. 
+				font_map.emplace(std::make_pair(name, SKC::GE::font(path, util::to_number<float>(command.consume()))));
+				return COMMAND_STATE::PARSED; 
 			}
 			return COMMAND_STATE::INVALID;
 		}
