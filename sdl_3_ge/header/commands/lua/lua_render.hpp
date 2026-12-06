@@ -32,7 +32,7 @@ namespace skc::lua_statics{
 		case 3: {
 			float x = luaL_checknumber(L, 2);
 			float y = luaL_checknumber(L, 3);
-			command += std::format("{} {}", x, y);
+			command += std::format(" {} {}", x, y);
 			break;
 
 		}

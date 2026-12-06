@@ -34,9 +34,10 @@ namespace skc::commands {
 			}
 			else {
 				try {
-					tid = tnames.at(tid_param);
+					return tnames.at(tid_param);
 				}
 				catch (...) {
+					std::println(stderr, R"([ERROR] unable to find tid for texture "{}")", tid_param);
 					return 1;
 				}
 			}

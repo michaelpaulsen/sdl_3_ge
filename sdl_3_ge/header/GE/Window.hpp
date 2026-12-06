@@ -194,7 +194,10 @@ namespace SKC::GE {
 				return 1ull;  //the first texture is automatically created for this.  
 			}
 			SDL_Surface* surface = IMG_Load(pth.generic_string().c_str());
-			if (!surface) return 1ull;
+			if (!surface) {
+				std::println(stderr, "[ERROR] trying to create texture @ {} cannot create texture", pth.string());
+				return 1ull;
+			}
 
 			if (alpha_color) {
 				auto ac = *alpha_color;
