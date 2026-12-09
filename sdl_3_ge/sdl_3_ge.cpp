@@ -3,14 +3,14 @@
 static constexpr const char   window_size_name[] = "window_size";
 static constexpr const char     mouse_pos_name[] = "mouse_pos"  ;
 static constexpr const char     draw_loop_name[] = "frame"      ;
-#define MAX_OD_PATH_SIZE 1024
 
-
+#include <ranges>
 #include <print>
 #include <string>
 #include <thread>
 #include <SDL3/SDL_stdinc.h>
 #include <SDL3/SDL_video.h>
+
 
 extern "C" {
 #include <lua.h>
@@ -116,22 +116,41 @@ int main([[maybe_unused]] main_info_t info) {
 	);
 
 #pragma region pre load stuff
+	auto lua = skc::lua_engine();
+	lua.load_lib("skc", skc_stdlib);
+	lua.create_table();
+	lua.append_table("width", (lua_Number)window_size.x);
+	lua.append_table("height", (lua_Number)window_size.y);
+	lua.set_global(window_size_name);
+
 	auto key_binds = skc::commands::types::key_bind_t{};
 	window.set_frame_rate(120);
 	skc::commands::types::tmap_t txt_names;
-	auto lua = skc::lua_engine();
+	std::string ini_path = "default.ini";
 	{
-		auto lg = std::lock_guard{ lua };
-		lua.load_lib("skc", skc_stdlib);
-
-		lua.create_table();
-		lua.append_table("width",  (lua_Number)window_size.x);
-		lua.append_table("height", (lua_Number)window_size.y);
-		lua.set_global(window_size_name);
-		lua.do_file("./test.lua");
-		lua.get_global("init");
-		lua.call(0, 0);
+		auto opt_ini = info.args.get_as<std::string>("ini");
+		if (opt_ini) {
+			ini_path = *opt_ini;
+		};
 	}
+	auto settings = SKC::INI::settings_t(ini_path);
+	auto lua_root = std::filesystem::path(settings.string_or_else("lua", "root", "."));
+	auto lua_lib_root = lua_root/ settings.string_or_else("lua_libs", "root", ".");
+	auto lua_main = lua_root/ settings.string_or_else("lua", "main", "default.lua");
+
+	if (settings.get<bool>("lua_libs", "load_all")) {
+		for (const auto& dirent : 
+			std::filesystem::directory_iterator(lua_lib_root)) {
+			auto &pth = dirent.path(); 
+			auto ext = skc::util::to_lower(pth.extension().string()); 
+			if (ext != ".lua") continue; 
+			lua.do_file(pth); 
+		}
+		
+	}
+	lua.do_file(lua_main);
+	lua.get_global("init");
+	lua.call(0, 0);
 	SKC::threading::owning_mutex<Uint64> target_ms_tick{ 50 };
 	auto update_thread = std::jthread([&](std::stop_token st) mutable {
 		while (!st.stop_requested()) {
@@ -160,6 +179,10 @@ int main([[maybe_unused]] main_info_t info) {
 		c_s = skc::commands::parse_frame(lua, window, command, key_binds,txt_names,fonts); 
 		if (skc::should_exit(c_s)) std::exit(0);
 		ASERT_COMMAND_VALID(c_s, command.str());
+	}
+
+	if (info.args.has("no_render")) {
+		return 0;
 	}
 	window.set_render_target(0);
 	window.show();
@@ -194,7 +217,6 @@ int main([[maybe_unused]] main_info_t info) {
 				return 1;
 			}
 		}
-		//TODO(skc) : move this to its own file 
 		namespace skcGE = SKC::GE; 
 		auto lmb = event_handler.get_mouse_button_state(event_handler.LEFT_MOUSE_BUTTON);
 		if (lmb.down) {

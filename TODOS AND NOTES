@@ -4,17 +4,16 @@
                            sdl_3_ge\header\GE\key_mod.hpp:0129 //FIXME(skc): this should throw if *pos != '}'
                                                                //because this should error when it is not.
                                                                //however this is not an huge issue...
-                            sdl_3_ge\header\GE\Window.hpp:0486 //FIXME(skc): this should destinguish between the texture not
+                            sdl_3_ge\header\GE\Window.hpp:0489 //FIXME(skc): this should destinguish between the texture not
                                                                //existing and the texture not being a render target
 ==============================================================
 ============================TODOS=============================
 ==============================================================
                      sdl_3_ge\header\commands\command.hpp:0032 //TODO(skc):implement escaping?
-                       sdl_3_ge\header\commands\frame.hpp:0165 //TODO(skc): make these changable in lua!
-                       sdl_3_ge\header\commands\frame.hpp:0185 //TODO(skc): allow the lua api to change the alignment
+                       sdl_3_ge\header\commands\frame.hpp:0168 //TODO(skc): make these changable in lua!
+                       sdl_3_ge\header\commands\frame.hpp:0188 //TODO(skc): allow the lua api to change the alignment
                         sdl_3_ge\header\commands\init.hpp:0075 //TODO (skc): make this actually check if the file is a Font file.
                         sdl_3_ge\header\commands\init.hpp:0078 //TODO(skc): make a wrapper around this.
-            sdl_3_ge\header\commands\lua\lua_commands.hpp:0049 //TODO(skc) : make this parse special key names.
                  sdl_3_ge\header\format\printFmtutils.hpp:0010 //TODO(skc): find better names for these..
                  sdl_3_ge\header\format\printFmtutils.hpp:0028 //TODO(skc):
                                                                //ESC[#E	moves cursor to beginning of next line, # lines down
@@ -23,8 +22,6 @@
                                                                // https://gist.github.com/fnky/458719343aabd01cfb17a3a4f7296797#256-colors
                              sdl_3_ge\header\GE\Color.hpp:0117 //TODO(skc): move to own file and include functional?
                 sdl_3_ge\header\GE\create_vertex_list.hpp:0016 //TODO(SKC): make this accept alpha values!
-                 sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0010 //TODO(skc): This still needs work!
-                                                               //should make this better
                             sdl_3_ge\header\GE\Events.hpp:0027 //TODO(skc) : move to own file?
                             sdl_3_ge\header\GE\Events.hpp:0078 //TODO(skc) : distinguish between the KP and main layout numbers.
                             sdl_3_ge\header\GE\Events.hpp:0327 // TODO(skc) : implement audio device events
@@ -33,28 +30,27 @@
   sdl_3_ge\header\GE\private\blit_surface_with_resize.hpp:0035 //TODO(skc) : make this fail some way...
                             sdl_3_ge\header\GE\Window.hpp:0058 //TODO (skc) : move all of this filesystem
                                                                //stuff to own file.
-                            sdl_3_ge\header\GE\Window.hpp:0498 //TODO(skc) : should make a class that stores Texture atlases
-                            sdl_3_ge\header\GE\Window.hpp:0595 //TODO(skc) : handle error
+                            sdl_3_ge\header\GE\Window.hpp:0501 //TODO(skc) : should make a class that stores Texture atlases
+                            sdl_3_ge\header\GE\Window.hpp:0598 //TODO(skc) : handle error
                               sdl_3_ge\header\geo\geo.hpp:0023 //TODO(SKC): we may want to make winding order a paramiter.
                          sdl_3_ge\header\ini\settings.hpp:0067 //TODO(skc) : this should warn if not empty...
                          sdl_3_ge\header\ini\settings.hpp:0189 //TODO(skc): implement saving the settings back to the ini file
                             sdl_3_ge\header\math\rand.hpp:0041 //TODO(skc) implement error printing.
                           sdl_3_ge\header\math\Vector.hpp:0102 //TODO(skc) : name this template paramiter something better
-                                    sdl_3_ge\sdl_3_ge.cpp:0107 //TODO(skc) : handle window settings in main.hpp
-                                    sdl_3_ge\sdl_3_ge.cpp:0196 //TODO(skc) : move this to its own file
+                                    sdl_3_ge\sdl_3_ge.cpp:0108 //TODO(skc) : handle window settings in main.hpp
 ==============================================================
 ============================NOTES ============================
 ==============================================================
                        sdl_3_ge\header\commands\frame.hpp:0030 //NOTE(skc) : if the bind is a single char
                                                                // we just want to set it to the unsigned repersentation of that.
-                       sdl_3_ge\header\commands\frame.hpp:0066 //NOTE(skc) this assumes that F1 - F12 are in order that should never change so this is fine.
+                       sdl_3_ge\header\commands\frame.hpp:0067 //NOTE(skc) this assumes that F1 - F12 are in order that should never change so this is fine.
                                                                //By the time that we get here we know that bind.size() >= 2; that means that it is not just binding the F key.
-                       sdl_3_ge\header\commands\frame.hpp:0151 //NOTE(skc): draw text <font name> <string> [<x y> alignment]
+                       sdl_3_ge\header\commands\frame.hpp:0154 //NOTE(skc): draw text <font name> <string> [<x y> alignment]
                                                                //SA GE/font_options.hpp
-                       sdl_3_ge\header\commands\frame.hpp:0154 //NOTE(skc): if the font name and text to be rendered
+                       sdl_3_ge\header\commands\frame.hpp:0157 //NOTE(skc): if the font name and text to be rendered
                                                                // are not provided then skip there's nothting we can do.
-                       sdl_3_ge\header\commands\frame.hpp:0173 //NOTE(skc): if you pass in a non-number value for the x or y paramiters then that is invalid.
-                       sdl_3_ge\header\commands\frame.hpp:0233 //NOTE(skc) : there's no need to check if the target alpha is valid if the
+                       sdl_3_ge\header\commands\frame.hpp:0176 //NOTE(skc): if you pass in a non-number value for the x or y paramiters then that is invalid.
+                       sdl_3_ge\header\commands\frame.hpp:0236 //NOTE(skc) : there's no need to check if the target alpha is valid if the
                                                                // target texture isn't.
                         sdl_3_ge\header\commands\init.hpp:0013 //NOTE(skc): The count of required params for the ``load font ...``
                                                                // command the params are :
@@ -87,8 +83,6 @@
                                                                //the reason that I am making it so it returns an empty optional instead of
                                                                //throwing to keep the logic code more clean.
                                                                // it also helps to abstract away the difference between the C_var being set or not.
-                 sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0019 //NOTE(skc): have to do this here to get the first arg
-                 sdl_3_ge\header\GE\cvars\parse_cvars.hpp:0043 //NOTE(skc): and this here to get the last.
                            sdl_3_ge\header\GE\dialogs.hpp:0056 //NOTE(skc) : this returns a semicolon (;) seperated string of the paths to load from / save to.
                                                                // the actual loading and saving is up to the consumer.
                                                                //
@@ -134,20 +128,20 @@ sdl_3_ge\header\GE\private\position_from_anchor_point.hpp:0014 //NOTE(skc) :
                                                                //events as they are unused!
                            sdl_3_ge\header\GE\texture.hpp:0037 //NOTE(skc) we may have to implement these;
                             sdl_3_ge\header\GE\Window.hpp:0114 //NOTE(skc) : maybe this should not be here?
-                            sdl_3_ge\header\GE\Window.hpp:0207 //NOTE(skc) doing this here so that the surface gets freed
+                            sdl_3_ge\header\GE\Window.hpp:0210 //NOTE(skc) doing this here so that the surface gets freed
                                                                //even if the texture creation fails.
-                            sdl_3_ge\header\GE\Window.hpp:0214 //NOTE(skc):
+                            sdl_3_ge\header\GE\Window.hpp:0217 //NOTE(skc):
                                                                //default to blending mode for images with transparency
                                                                //because this is the expected default behavior.
                                                                //and if you don't want blending you can always change it later.
-                            sdl_3_ge\header\GE\Window.hpp:0609 //NOTE(skc) :
+                            sdl_3_ge\header\GE\Window.hpp:0612 //NOTE(skc) :
                                                                // if this is the first line then we just set the text surface to the line surface
                                                                //otherwise we align the line surface to the text surface based on the alignment option
-                            sdl_3_ge\header\GE\Window.hpp:0643 //NOTE(skc) : doing this here so that the surface gets freed
+                            sdl_3_ge\header\GE\Window.hpp:0646 //NOTE(skc) : doing this here so that the surface gets freed
                                                                //no matter what
-                            sdl_3_ge\header\GE\Window.hpp:0649 //NOTE(skc) : SDL_TTF ingores the alpha channel so we have to set it manually?
+                            sdl_3_ge\header\GE\Window.hpp:0652 //NOTE(skc) : SDL_TTF ingores the alpha channel so we have to set it manually?
                                                                //(IDK why but alpha doesn't work unless we do this)
-                            sdl_3_ge\header\GE\Window.hpp:0659 //NOTE(skc): this is heere to scope this macro because it should not be used outside of this file.
+                            sdl_3_ge\header\GE\Window.hpp:0662 //NOTE(skc): this is heere to scope this macro because it should not be used outside of this file.
                               sdl_3_ge\header\geo\geo.hpp:0034 //NOTE(skc): I know that this is only useful data when the size is three
                                                                //however the there's an implicit contract that size >= 3 so I am going to assume that
                                                                //if this is true size == 3
@@ -156,5 +150,6 @@ sdl_3_ge\header\GE\private\position_from_anchor_point.hpp:0014 //NOTE(skc) :
                                                                // this is not guaranteed to work if the shape has a concave vertex that is
                                                                // past the center point.
                                                                // in order to properly render those you would have to manually sort them!
+                                 sdl_3_ge\header\keys.hpp:0009 //NOTE(skc): if this is in the range of typable chars then just return the char
                                  sdl_3_ge\header\main.hpp:0047 //NOTE(skc): we assume that the user wants to use fonts because
                                                                //that is kinda important and is little (if any) overhead if it is not used.
