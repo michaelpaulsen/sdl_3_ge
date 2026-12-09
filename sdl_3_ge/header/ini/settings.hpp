@@ -183,8 +183,12 @@ namespace SKC::INI
 			return m_settings_map.cend();
 		}
 
-
-
+		std::optional<std::string> get_string(std::string section, std::string key) {
+			return get<std::string>(section, key);
+		}
+		std::string string_or_else(std::string section, std::string key, std::string default_val) {
+			return or_else(section, key, default_val); 
+		}
 		void save() {
 			//TODO(skc): implement saving the settings back to the ini file
 		}

@@ -18,4 +18,10 @@ namespace skc::util {
 		std::from_chars(f, l, v);
 		return v; 
 	}
+	std::string to_lower(std::string str) {
+		std::ranges::for_each(str, [](char& c) {
+			c = (char)(std::tolower(c));
+		});
+		return str; 
+	}
 }
