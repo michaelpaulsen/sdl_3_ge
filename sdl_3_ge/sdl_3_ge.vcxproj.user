@@ -3,4 +3,7 @@
   <PropertyGroup>
     <ShowAllFiles>true</ShowAllFiles>
   </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <LocalDebuggerCommandArgumentsHistory>-ini test.ini|--ini test.ini|--ini test.ini --o test|--ini test.ini --o --no_render|-no_render|</LocalDebuggerCommandArgumentsHistory>
+  </PropertyGroup>
 </Project>
