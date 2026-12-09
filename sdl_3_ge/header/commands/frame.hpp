@@ -43,6 +43,7 @@ namespace skc::commands {
 		if (bind == "-m_middle") { return static_cast<unsigned>(skcGE_types::E_EVENT_IDS::MOUSE_MIDDLE_UP  ); }
 
 		if (bind.size() > 3) {
+			std::println("UNKNOWN KEY {}", bind);
 			return  INVALID_EID;
 		}
 
@@ -73,11 +74,13 @@ namespace skc::commands {
 					if (bind == "f11") return static_cast<unsigned>(skcGE_types::special_keys::F11);
 					if (bind == "f12") return static_cast<unsigned>(skcGE_types::special_keys::F12);
 				}
-				return INVALID_EID; 
+				std::println("UNKNOWN KEY {}", bind);
+				return INVALID_EID;
 			}
 			return static_cast<unsigned>(skcGE_types::special_keys::F1) + (bind[1] - '1');
 
 		}
+		std::println("UNKNOWN KEY {}", bind); 
 		return INVALID_EID;
 	}
 

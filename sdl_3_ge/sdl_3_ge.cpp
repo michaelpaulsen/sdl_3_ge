@@ -45,6 +45,7 @@ extern "C" {
 #include "header/GE/tile_map.hpp"
 #include "header/GE/Window.hpp"
 #include "header/math/Vector.hpp"
+#include "header/keys.hpp"
 //#define SKC_NO_BREAK 
 
 
@@ -199,7 +200,7 @@ int main([[maybe_unused]] main_info_t info) {
 		if (lmb.down) {
 			const auto leftdownid = UZ(SKC::GE::types::E_EVENT_IDS::MOUSE_LEFT_DOWN); 
 			if (key_binds.contains(leftdownid)) {
-				auto function = key_binds.at(leftdownid);
+				auto &function = key_binds.at(leftdownid);
 				if (function != "nil") {
 					auto lg = std::lock_guard(lua);
 					lua.get_global(function);
@@ -220,7 +221,7 @@ int main([[maybe_unused]] main_info_t info) {
 		if (rmb.down) {
 			const auto leftdownid = UZ(SKC::GE::types::E_EVENT_IDS::MOUSE_RIGHT_DOWN);
 			if (key_binds.contains(leftdownid)) {
-				auto function = key_binds.at(leftdownid);
+				auto &function = key_binds.at(leftdownid);
 				if (function != "nil") {
 					auto lg = std::lock_guard(lua);
 					lua.get_global(function);
@@ -243,7 +244,7 @@ int main([[maybe_unused]] main_info_t info) {
 			if (key_state.down) {
 				auto lg = std::lock_guard(lua);
 				lua.get_global(function);
-				lua.push((lua_Integer)key);
+				lua.push(skc::keys::keyname_from_code( key));
 				lua.push(key_state.pressed);
 				lua.push((lua_Number)key_state.delta / 1e9);
 				lua.push((lua_Number)key_state.last  / 1e9);

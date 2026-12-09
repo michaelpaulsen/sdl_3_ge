@@ -38,7 +38,8 @@ namespace SKC::GE::types {
 		F10,
 		F11,
 		F12,
-		LAST
+		LAST,
+		FIRST_UPPER = DEL
 	};
 	enum class E_EVENT_IDS : unsigned {
 		MOUSE_LEFT_DOWN = (unsigned)special_keys::LAST,

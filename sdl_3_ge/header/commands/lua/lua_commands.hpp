@@ -37,20 +37,9 @@ namespace skc::lua_statics {
 		if (t < 2) { return 0;}
 		if (lua_type(L, 2) != LUA_TSTRING) { return 0;}
 		auto command = std::string("bind"); 
-		unsigned kcode = 0; 
-		auto kcode_t = lua_type(L, 1); 
-		if (!(kcode_t == LUA_TSTRING || kcode_t == LUA_TNUMBER)) { return 0;  }
-		if (kcode_t == LUA_TSTRING) {
-			auto a = lua_tostring(L, 1); 
-			if (strlen(a) == 1) {
-				command_buffer.add_command(std::format("{} {:d} {}", command, a[0], lua_tostring(L,2)));
-				return 0;
-			}
-			//TODO(skc) : make this parse special key names. 
-			return 0; 
-		}
-		command_buffer.add_command(std::format("{} {} {}", command, lua_tonumber(L,1), lua_tostring(L, 2)));
-
+		if (lua_type(L, 1) != LUA_TSTRING) { return 0;  }
+		command_buffer.add_command(std::format("{} {} {}", command, lua_tostring(L, 1), lua_tostring(L, 2)));
+		return 0;
 	}
 
 }
