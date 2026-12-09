@@ -24,7 +24,7 @@ namespace skc::keys {
 			case (size_t)skcGE_types::special_keys::DOWN     : {return "dwn";} 
 			case (size_t)skcGE_types::special_keys::HOME     : {return "hme";} 
 			case (size_t)skcGE_types::special_keys::END      : {return "end";} 
-			case (size_t)skcGE_types::special_keys::ESC      : {return "rgt";} 
+			case (size_t)skcGE_types::special_keys::ESC      : {return "esc";} 
 			case (size_t)skcGE_types::special_keys::UP       : {return "pgu";} 
 			default: return "inv"; 
 		}
